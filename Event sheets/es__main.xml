@@ -1,0 +1,233 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<c2eventsheet>
+    <!--All the 'name' attributes are ignored by Construct 2 - they are there for readability only.-->
+    <name>es__main</name>
+    <events>
+        <variable constant="1" name="MAX_VELOCITY" sid="296296648766005" static="0" type="number">-300</variable>
+        <variable constant="1" name="ACCELERATION" sid="706327806203918" static="0" type="number">500</variable>
+        <variable constant="0" name="MAX_ANGLE" sid="521656184652019" static="0" type="number">-35</variable>
+        <variable constant="0" name="ANGULAR_VELOCITY" sid="447051829371193" static="0" type="number">50</variable>
+        <variable constant="1" name="ROCK_SPEED" sid="685060060292873" static="0" type="number">300</variable>
+        <variable constant="1" name="BG_SPEED" sid="436613866553229" static="0" type="number">300</variable>
+        <variable constant="0" name="is_game_running" sid="875997540181661" static="0" type="number">0</variable>
+        <variable constant="0" name="record" sid="625164728069785" static="0" type="number">0</variable>
+        <variable constant="0" name="score" sid="679901624082752" static="0" type="number">0</variable>
+        <event-block sid="150256641545811">
+            <conditions>
+                <condition id="-2" name="On start of layout" sid="973943436625046" type="System" />
+            </conditions>
+            <actions>
+                <action id="-12" name="Set group active" sid="661447640449706" type="System">
+                    <param id="0" name="Group name">&quot;Running&quot;</param>
+                    <param id="1" name="State">0</param>
+                </action>
+                <action id="-10" name="Set value" sid="880734363981655" type="spr__plane">
+                    <param id="0" name="Instance variable">y_speed</param>
+                    <param id="1" name="Value">MAX_VELOCITY</param>
+                </action>
+                <action id="-9" name="Set value" sid="459746650113687" type="System">
+                    <param id="0" name="Variable">is_game_running</param>
+                    <param id="1" name="Value">0</param>
+                </action>
+                <action id="-9" name="Set value" sid="581047722266105" type="System">
+                    <param id="0" name="Variable">score</param>
+                    <param id="1" name="Value">0</param>
+                </action>
+            </actions>
+        </event-block>
+        <event-block sid="932302091220631">
+            <conditions>
+                <condition id="-1" name="Every tick" sid="687832419363149" type="System" />
+            </conditions>
+            <actions>
+                <action id="0" name="Set text" sid="487408891503011" type="txt__score">
+                    <param id="0" name="Text">score</param>
+                </action>
+            </actions>
+        </event-block>
+        <event-block sid="732829591085413">
+            <conditions>
+                <condition id="0" name="On click" sid="444474844816501" type="Mouse">
+                    <param id="0" name="Mouse button">0</param>
+                    <param id="1" name="Click type">0</param>
+                </condition>
+            </conditions>
+            <actions />
+            <sub-events>
+                <event-block sid="995476476766304">
+                    <conditions>
+                        <condition id="-14" name="Compare variable" sid="718179679913274" type="System">
+                            <param id="0" name="Variable">is_game_running</param>
+                            <param id="1" name="Comparison">0</param>
+                            <param id="2" name="Value">0</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="-9" name="Set value" sid="915605371078110" type="System">
+                            <param id="0" name="Variable">is_game_running</param>
+                            <param id="1" name="Value">1</param>
+                        </action>
+                        <action id="-15" name="Set visible" sid="446049029461684" type="spr__tap">
+                            <param id="0" name="Visibility">0</param>
+                        </action>
+                        <action id="-12" name="Set group active" sid="162614795837137" type="System">
+                            <param id="0" name="Group name">&quot;Running&quot;</param>
+                            <param id="1" name="State">1</param>
+                        </action>
+                    </actions>
+                </event-block>
+            </sub-events>
+        </event-block>
+        <event-group description="" sid="839138724417424" title="Running">
+            <sub-events>
+                <event-block sid="438204857141046">
+                    <conditions>
+                        <condition id="-6" name="Every X seconds" sid="735864972026722" type="System">
+                            <param id="0" name="Interval (seconds)">2.0</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="-3" name="Create object" sid="256358331231817" type="System">
+                            <param id="0" name="Object to create">spr__rock_bottom</param>
+                            <param id="1" name="Layer">0</param>
+                            <param id="2" name="X">0</param>
+                            <param id="3" name="Y">0</param>
+                        </action>
+                        <action id="-2" name="Set Y" sid="497493368381910" type="spr__rock_bottom">
+                            <param id="0" name="Y">random(416, 512)</param>
+                        </action>
+                        <action id="-1" name="Set X" sid="273221939094018" type="spr__rock_bottom">
+                            <param id="0" name="X">1200</param>
+                        </action>
+                    </actions>
+                </event-block>
+                <event-block sid="580996590184040">
+                    <conditions>
+                        <condition id="-6" name="Every X seconds" sid="802970180397381" type="System">
+                            <param id="0" name="Interval (seconds)">2.0</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="-3" name="Create object" sid="639344100170055" type="System">
+                            <param id="0" name="Object to create">spr__rock_top</param>
+                            <param id="1" name="Layer">0</param>
+                            <param id="2" name="X">0</param>
+                            <param id="3" name="Y">0</param>
+                        </action>
+                        <action id="-2" name="Set Y" sid="120336727318888" type="spr__rock_top">
+                            <param id="0" name="Y">random(-32, 64)</param>
+                        </action>
+                        <action id="-1" name="Set X" sid="430771175823377" type="spr__rock_top">
+                            <param id="0" name="X">1200 + random(-300, 0) + random(0, 300)</param>
+                        </action>
+                    </actions>
+                </event-block>
+                <event-block sid="486160048066939">
+                    <conditions>
+                        <condition id="0" name="On click" sid="102100677833545" type="Mouse">
+                            <param id="0" name="Mouse button">0</param>
+                            <param id="1" name="Click type">0</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="-10" name="Set value" sid="178488332866781" type="spr__plane">
+                            <param id="0" name="Instance variable">y_speed</param>
+                            <param id="1" name="Value">MAX_VELOCITY</param>
+                        </action>
+                        <action id="-8" name="Set angle" sid="277777611462848" type="spr__plane">
+                            <param id="0" name="Angle">MAX_ANGLE</param>
+                        </action>
+                    </actions>
+                </event-block>
+                <event-block sid="834393665416052">
+                    <conditions>
+                        <condition id="-1" name="Every tick" sid="942390566470891" type="System" />
+                    </conditions>
+                    <actions>
+                        <action id="-17" name="Move forward" sid="589727611661326" type="spr__rock_bottom">
+                            <param id="0" name="Distance">-ROCK_SPEED*dt</param>
+                        </action>
+                        <action id="-17" name="Move forward" sid="919786953271300" type="spr__rock_top">
+                            <param id="0" name="Distance">-ROCK_SPEED*dt</param>
+                        </action>
+                        <action id="-1" name="Set X" sid="951663143912715" type="tb__bg">
+                            <param id="0" name="X">Self.X - BG_SPEED*dt</param>
+                        </action>
+                        <action id="-10" name="Set value" sid="274376653884222" type="spr__plane">
+                            <param id="0" name="Instance variable">y_speed</param>
+                            <param id="1" name="Value">Self.y_speed + ACCELERATION*dt</param>
+                        </action>
+                        <action id="-2" name="Set Y" sid="186651762156938" type="spr__plane">
+                            <param id="0" name="Y">Self.Y + Self.y_speed*dt</param>
+                        </action>
+                        <action id="-8" name="Set angle" sid="610924350636584" type="spr__plane">
+                            <param id="0" name="Angle">spr__plane.Angle + ANGULAR_VELOCITY*dt</param>
+                        </action>
+                    </actions>
+                </event-block>
+                <event-block sid="657570902534421">
+                    <conditions>
+                        <condition id="-1" name="Compare X" sid="948948045372789" type="tb__bg">
+                            <param id="0" name="Comparison">2</param>
+                            <param id="1" name="X co-ordinate">-800</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="-1" name="Set X" sid="274142140106672" type="tb__bg">
+                            <param id="0" name="X">0</param>
+                        </action>
+                    </actions>
+                </event-block>
+                <event-block any="1" sid="305346129857677">
+                    <conditions>
+                        <condition id="0" name="On collision with another object" sid="106557047965746" type="spr__plane">
+                            <param id="0" name="Object">fam__rocks</param>
+                        </condition>
+                        <condition id="0" name="On collision with another object" sid="321933057985229" type="spr__plane">
+                            <param id="0" name="Object">tb__border</param>
+                        </condition>
+                    </conditions>
+                    <actions />
+                    <sub-events>
+                        <event-block sid="960737836451055">
+                            <conditions>
+                                <condition id="-8" name="Compare two values" sid="867651924584423" type="System">
+                                    <param id="0" name="First value">score</param>
+                                    <param id="1" name="Comparison">4</param>
+                                    <param id="2" name="Second value">record</param>
+                                </condition>
+                            </conditions>
+                            <actions>
+                                <action id="-9" name="Set value" sid="839514342247508" type="System">
+                                    <param id="0" name="Variable">record</param>
+                                    <param id="1" name="Value">score</param>
+                                </action>
+                            </actions>
+                        </event-block>
+                        <event-block sid="773637561727208">
+                            <conditions />
+                            <actions>
+                                <action id="-25" name="Go to layout (by name)" sid="539821854251834" type="System">
+                                    <param id="0" name="Layout">&quot;Screen&quot;</param>
+                                </action>
+                            </actions>
+                        </event-block>
+                    </sub-events>
+                </event-block>
+                <event-block sid="430586790235712">
+                    <conditions>
+                        <condition id="-6" name="Every X seconds" sid="992323169468503" type="System">
+                            <param id="0" name="Interval (seconds)">1.0</param>
+                        </condition>
+                    </conditions>
+                    <actions>
+                        <action id="-10" name="Add to" sid="932315013056093" type="System">
+                            <param id="0" name="Variable">score</param>
+                            <param id="1" name="Value">1</param>
+                        </action>
+                    </actions>
+                </event-block>
+            </sub-events>
+        </event-group>
+    </events>
+</c2eventsheet>

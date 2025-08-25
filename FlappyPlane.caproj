@@ -1,0 +1,190 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<c2project>
+    <name>FlappyPlane</name>
+    <description></description>
+    <version>1.0.0.0</version>
+    <author></author>
+    <author-email></author-email>
+    <author-website>http://</author-website>
+    <app-id>com.mycompany.myapp</app-id>
+    <unique-id>1qqqbfalxmsta</unique-id>
+    <saved-with-version>28000</saved-with-version>
+    <used-plugins>
+        <plugin author="Scirra" id="Mouse" version="1">Mouse</plugin>
+        <plugin author="Scirra" id="Sprite" version="1">Sprite</plugin>
+        <plugin author="Scirra" id="Text" version="1">Text</plugin>
+        <plugin author="Scirra" id="TiledBg" version="1">Tiled Background</plugin>
+    </used-plugins>
+    <used-behaviors />
+    <used-effects />
+    <configurations>
+        <configuration exporter-descname="HTML5" exporter-id="html5" name="HTML5" />
+    </configurations>
+    <window-size>
+        <width>800</width>
+        <height>480</height>
+    </window-size>
+    <pixel-rounding>0</pixel-rounding>
+    <preview-effects>1</preview-effects>
+    <use-loader-layout>0</use-loader-layout>
+    <configuration-settings>
+        <prop name="Clear background">Yes</prop>
+        <prop name="Downscaling">Medium quality</prop>
+        <prop name="Enable WebGL">On</prop>
+        <prop name="Fullscreen in browser">Letterbox scale</prop>
+        <prop name="Fullscreen scaling">High quality</prop>
+        <prop name="Loader style">Construct 2 splash</prop>
+        <prop name="Orientations">Any</prop>
+        <prop name="Pause on unfocus">No</prop>
+        <prop name="Physics engine">Box2D asm.js</prop>
+        <prop name="Preload sounds">Yes</prop>
+        <prop name="Preview browser">(default)</prop>
+        <prop name="Sampling">Linear</prop>
+        <prop name="Use high-DPI display">Yes</prop>
+    </configuration-settings>
+    <object-folder>
+        <object-type name="tb__bg" sid="781799002273497">
+            <plugin id="TiledBg" />
+            <texture original-source="C:\Users\fuko9\Desktop\flappy_plane\Flappy Plane\background.png" />
+        </object-type>
+        <object-type name="spr__plane" sid="185555053391905">
+            <plugin id="Sprite" />
+            <instance-variables>
+                <instance-variable name="y_speed" sid="899585150538383" type="number" />
+            </instance-variables>
+            <animation-folder>
+                <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="108572601815562" speed="5">
+                    <frame duration="1" hotspotX="0.5" hotspotY="0.506849" original-source="C:\Users\fuko9\Desktop\flappy_plane\Flappy Plane\Planes\planeRed1.png">
+                        <collision-poly>
+                            <point x="0.125" y="0.150685" />
+                            <point x="0.5" y="0" />
+                            <point x="0.784091" y="0.260274" />
+                            <point x="0.977273" y="0.493151" />
+                            <point x="0.920455" y="0.90411" />
+                            <point x="0.5" y="0.876712" />
+                            <point x="0.215909" y="0.739726" />
+                            <point x="0.159091" y="0.493151" />
+                        </collision-poly>
+                    </frame>
+                </animation>
+            </animation-folder>
+        </object-type>
+        <object-type name="spr__tap" sid="860248941224262">
+            <plugin id="Sprite" />
+            <animation-folder>
+                <animation framecount="2" loop="1" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="824701176061754" speed="2">
+                    <frame duration="1" hotspotX="0.508475" hotspotY="0.508475" original-source="C:\Users\fuko9\Desktop\flappy_plane\Flappy Plane\UI\tap.png">
+                        <collision-poly>
+                            <point x="0.355932" y="0.355932" />
+                            <point x="0.491525" y="0.338983" />
+                            <point x="0.559322" y="0.440678" />
+                            <point x="0.898305" y="0.491525" />
+                            <point x="0.864407" y="0.864407" />
+                            <point x="0.491525" y="0.830508" />
+                            <point x="0.40678" y="0.59322" />
+                            <point x="0.355932" y="0.491525" />
+                        </collision-poly>
+                    </frame>
+                    <frame duration="1" hotspotX="0.508475" hotspotY="0.508475" original-source="C:\Users\fuko9\Desktop\flappy_plane\Flappy Plane\UI\tapTick.png">
+                        <collision-poly>
+                            <point x="0.135593" y="0.135593" />
+                            <point x="0.491525" y="0" />
+                            <point x="0.559322" y="0.440678" />
+                            <point x="0.898305" y="0.491525" />
+                            <point x="0.864407" y="0.864407" />
+                            <point x="0.491525" y="0.830508" />
+                            <point x="0.40678" y="0.59322" />
+                            <point x="0.355932" y="0.491525" />
+                        </collision-poly>
+                    </frame>
+                </animation>
+            </animation-folder>
+        </object-type>
+        <object-type name="spr__rock_top" sid="358470653375459">
+            <plugin id="Sprite" />
+            <animation-folder>
+                <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="408522210891468" speed="5">
+                    <frame duration="1" hotspotX="0.5" hotspotY="0.502092" original-source="C:\Users\fuko9\Desktop\flappy_plane\Flappy Plane\rockDown.png">
+                        <collision-poly>
+                            <point x="0.00925926" y="0.0041841" />
+                            <point x="0.990741" y="0.0041841" />
+                            <point x="0.648148" y="0.99477" />
+                            <point x="0.576389" y="0.99477" />
+                            <point x="0.342593" y="0.497908" />
+                        </collision-poly>
+                    </frame>
+                </animation>
+            </animation-folder>
+        </object-type>
+        <object-type name="spr__rock_bottom" sid="772489859544908">
+            <plugin id="Sprite" />
+            <animation-folder>
+                <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="772407570680719" speed="5">
+                    <frame duration="1" hotspotX="0.5" hotspotY="0.502092" original-source="C:\Users\fuko9\Desktop\flappy_plane\Flappy Plane\rock.png">
+                        <collision-poly>
+                            <point x="0.584491" y="0.00732216" />
+                            <point x="0.642361" y="0.00784519" />
+                            <point x="0.729745" y="0.375523" />
+                            <point x="0.789352" y="0.497908" />
+                            <point x="0.990741" y="0.995816" />
+                            <point x="0.00925926" y="0.995816" />
+                            <point x="0.342593" y="0.497908" />
+                        </collision-poly>
+                    </frame>
+                </animation>
+            </animation-folder>
+        </object-type>
+        <object-type name="Mouse" sid="104989159924304">
+            <plugin id="Mouse" />
+        </object-type>
+        <object-type name="txt__score" sid="648511089502732">
+            <plugin id="Text" />
+        </object-type>
+        <object-type name="tb__border" sid="981204092585655">
+            <plugin id="TiledBg" />
+            <texture />
+        </object-type>
+        <object-type name="txt__record" sid="584196039726585">
+            <plugin id="Text" />
+        </object-type>
+        <object-type name="spr__btn_continue" sid="825815303118356">
+            <plugin id="Sprite" />
+            <animation-folder>
+                <animation framecount="1" loop="0" name="Default" pingpong="0" repeatcount="1" repeatto="0" sid="253534801512309" speed="5">
+                    <frame duration="1" hotspotX="0.5" hotspotY="0.5" />
+                </animation>
+            </animation-folder>
+        </object-type>
+    </object-folder>
+    <families>
+        <family name="fam__rocks" plugin-id="Sprite" sid="281930898038734">
+            <members>
+                <member>spr__rock_bottom</member>
+                <member>spr__rock_top</member>
+            </members>
+        </family>
+    </families>
+    <layout-folder>
+        <layout>Game.xml</layout>
+        <layout>Screen.xml</layout>
+    </layout-folder>
+    <event-folder>
+        <event-sheet>es__main.xml</event-sheet>
+        <event-sheet>es__screen.xml</event-sheet>
+    </event-folder>
+    <global-instances>
+        <global-instance type="Mouse" uid="5" />
+    </global-instances>
+    <sounds-folder />
+    <music-folder />
+    <files-folder>
+        <file-folder name="Icons">
+            <file name="icon-16.png" />
+            <file name="icon-32.png" />
+            <file name="icon-114.png" />
+            <file name="icon-128.png" />
+            <file name="icon-256.png" />
+            <file name="loading-logo.png" />
+        </file-folder>
+    </files-folder>
+</c2project>

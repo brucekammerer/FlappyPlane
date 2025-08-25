@@ -1,0 +1,31 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<c2eventsheet>
+    <!--All the 'name' attributes are ignored by Construct 2 - they are there for readability only.-->
+    <name>es__screen</name>
+    <events>
+        <event-block sid="852335961266262">
+            <conditions>
+                <condition id="-2" name="On start of layout" sid="753046637802712" type="System" />
+            </conditions>
+            <actions>
+                <action id="0" name="Set text" sid="609828973315535" type="txt__record">
+                    <param id="0" name="Text">&quot;Record: &quot; &amp; record</param>
+                </action>
+            </actions>
+        </event-block>
+        <event-block sid="896932810085070">
+            <conditions>
+                <condition id="6" name="On object clicked" sid="842745150863853" type="Mouse">
+                    <param id="0" name="Mouse button">0</param>
+                    <param id="1" name="Click type">0</param>
+                    <param id="2" name="Object clicked">spr__btn_continue</param>
+                </condition>
+            </conditions>
+            <actions>
+                <action id="-2" name="Go to layout" sid="110120736165099" type="System">
+                    <param id="0" name="Layout">Game</param>
+                </action>
+            </actions>
+        </event-block>
+    </events>
+</c2eventsheet>
